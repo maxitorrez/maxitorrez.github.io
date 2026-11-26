@@ -127,6 +127,15 @@ test('PF-28 Margen360 rotula sus datos de demostración y Ares usa su mascota co
   assert.equal(contenido.personales.find((p) => p.id === 'ares').image, 'assets/ares.svg');
 });
 
+test('PF-30 la carrera de Palermo se llama Analista Universitario de Sistemas', () => {
+  // Corrección del Señor (2026-11-26): el nombre anterior, «Analista Superior en Sistemas», era incorrecto.
+  const p = contenido.formacion.find((f) => f.institution === 'Universidad de Palermo');
+  assert.equal(p.title.es, 'Analista Universitario de Sistemas');
+  assert.equal(p.title.en, 'University Systems Analyst');
+  assert.match(renderPage(contenido, 'es'), /Analista Universitario de Sistemas/);
+  assert.doesNotMatch(renderPage(contenido, 'es'), /Analista Superior/);
+});
+
 test('PF-29 StorScrap muestra una captura como los demás proyectos propios', () => {
   const s = contenido.personales.find((p) => p.id === 'storscrap');
   assert.equal(s.screenshot.src, 'assets/capturas/storscrap.jpg');
