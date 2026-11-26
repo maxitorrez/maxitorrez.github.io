@@ -40,6 +40,35 @@ export const experiencia = [
       en: ['B2B e-commerce', 'Magento / Adobe Commerce', 'Systems integration', 'APIs and services', 'RPA automation', 'Checkout processes', 'Payment methods', 'Order management', 'Digital platforms', 'Data validation and lookup services'],
     },
   },
+  {
+    role: { es: 'Software Developer', en: 'Software Developer' },
+    period: { es: '2023 – 2025', en: '2023 – 2025' },
+    company: 'Shalion Data Service, S.L.',
+    responsibilities: {
+      es: [
+        'Desarrollo y mantenimiento de software de extracción de datos para diversos retailers.',
+        'Soluciones escalables con Node.js, Playwright y proxies de Bright Data, Zyte y Oxylabs.',
+        'Análisis de tráfico de aplicaciones móviles con Burp Suite y HTTP Toolkit.',
+        'Herramientas para que el equipo detecte y resuelva errores de forma ágil.',
+        'Introducción al sistema y capacitación de nuevos integrantes, como referente técnico.',
+        'Atención de tareas de alta urgencia con resolución en el día.',
+        'Colaboración con Project Managers y Customer Success para asegurar la calidad del producto.',
+      ],
+      en: [
+        'Development and maintenance of data extraction software for multiple retailers.',
+        'Scalable solutions with Node.js, Playwright and Bright Data, Zyte and Oxylabs proxies.',
+        'Mobile app traffic analysis with Burp Suite and HTTP Toolkit.',
+        'Tools that let the team detect and fix errors quickly.',
+        'System onboarding and training for new team members, as technical reference.',
+        'Handling of high-urgency tasks resolved the same day.',
+        'Collaboration with Project Managers and Customer Success to ensure product quality.',
+      ],
+    },
+    areas: {
+      es: ['Web scraping', 'Retail y e-commerce', 'Node.js y Playwright', 'Proxies', 'SQL', 'Calidad de datos', 'Soporte técnico'],
+      en: ['Web scraping', 'Retail and e-commerce', 'Node.js and Playwright', 'Proxies', 'SQL', 'Data quality', 'Technical support'],
+    },
+  },
 ];
 
 export const formacion = [

@@ -153,3 +153,22 @@ test('PF-09 los proyectos laborales no muestran métricas inventadas', () => {
     assert.doesNotMatch(`${p.result.es} ${p.result.en}`, /\d+\s?%/, p.id);
   }
 });
+
+test('PF-34 experiencia en Shalion (2023 – 2025) después de Movistar, completa en ES y EN', () => {
+  const [movistar, shalion] = contenido.experiencia;
+  assert.equal(movistar.company, 'Movistar SA');
+  assert.equal(shalion.company, 'Shalion Data Service, S.L.');
+  assert.equal(shalion.role.es, 'Software Developer');
+  assert.equal(shalion.period.es, '2023 – 2025');
+  assert.equal(shalion.period.en, '2023 – 2025');
+  for (const l of ['es', 'en']) {
+    assert.ok(shalion.responsibilities[l].length >= 6, l);
+    assert.equal(shalion.responsibilities[l].length, shalion.responsibilities.es.length, l);
+    assert.match(shalion.responsibilities[l].join(' '), /Burp Suite/, l);
+    assert.doesNotMatch(shalion.responsibilities[l].join(' '), /\d+\s?%/, `${l}: sin la tasa de extracción (decisión del Señor)`);
+    assert.ok(shalion.areas[l].length >= 3, l);
+    const html = renderPage(contenido, l);
+    assert.match(html, /Shalion Data Service, S\.L\./, l);
+    assert.equal((html.match(/class="live"/g) || []).length, 1, `${l}: solo el trabajo actual lleva el punto rojo`);
+  }
+});
