@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T00:00:00Z",
+  "title": "Design System: Maximiliano Torrez — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "obsidian": { "role": "neutral", "displayName": "Obsidian", "canonical": "#080808", "tonalRamp": ["#030303", "#080808", "#141414", "#242424", "#3a3a3a", "#5a5a5a", "#8a8a8a", "#c4c4c4"] },
+      "ink": { "role": "neutral", "displayName": "White Ink", "canonical": "#ffffff", "tonalRamp": ["#262626", "#3d3d3d", "#5c5c5c", "#7d7d7d", "#939393", "#b9b9b9", "#dedede", "#ffffff"] },
+      "hades-flame": { "role": "primary", "displayName": "HADES Flame", "canonical": "#2a9dff", "tonalRamp": ["#04192e", "#08305a", "#0f4f8f", "#1a74c7", "#2a9dff", "#68b9ff", "#a6d4ff", "#e1f0ff"] },
+      "wrath-red": { "role": "secondary", "displayName": "Wrath Red", "canonical": "#ff1717", "tonalRamp": ["#2e0303", "#5a0606", "#8f0b0b", "#c71111", "#ff1717", "#ff5c5c", "#ffa1a1", "#ffe0e0"] },
+      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "rgb(255 255 255 / .72)" },
+      "ink-faint": { "role": "neutral", "displayName": "Faint Ink", "canonical": "rgb(255 255 255 / .56)" },
+      "flame-rule": { "role": "neutral", "displayName": "Flame Rule", "canonical": "rgb(42 157 255 / .22)" },
+      "flame-rule-strong": { "role": "neutral", "displayName": "Strong Flame Rule", "canonical": "rgb(42 157 255 / .5)" },
+      "flame-veil": { "role": "neutral", "displayName": "Flame Veil", "canonical": "rgb(42 157 255 / .06)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name in the hero only." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles on a strong blue hairline, opened by an inline blue mono // prefix." },
+      "title": { "displayName": "Title", "purpose": "Project names; job roles and group titles step down from it." },
+      "title-sm": { "displayName": "Small Title", "purpose": "Skill, stack and education group titles." },
+      "lead": { "displayName": "Lead", "purpose": "Hero concept line and about lead." },
+      "body": { "displayName": "Body", "purpose": "Reading text, capped at 62ch." },
+      "label": { "displayName": "Label", "purpose": "Field labels (blue), sub-headings and figcaptions (faint ink), the menu toggle; sentence case." },
+      "data": { "displayName": "Data", "purpose": "Mono for dates, statuses, levels, counters, the language code and the // section marker only." }
+    },
+    "shadows": [],
+    "glows": [
+      { "name": "hall-light", "value": "radial-gradient(900px 520px at 78% 4%, rgb(42 157 255 / .11), transparent 70%)", "purpose": "The single far blue light behind the page top." },
+      { "name": "core-glow", "value": "canvas radial gradient from rgb(42 157 255 / .16) at the centre to 0 at 1.6 times the sphere radius", "purpose": "The light the neural core casts behind its particles." },
+      { "name": "core-platform", "value": "radial-gradient(50% 50% at 50% 50%, rgb(42 157 255 / .28), transparent 70%) on an ellipse 80% wide, 16% tall, 2% from the bottom", "purpose": "The platform of light beneath the core." },
+      { "name": "hud-wash", "value": "linear-gradient(180deg, rgb(42 157 255 / .05), transparent 60%)", "purpose": "Top wash on the experience HUD panel." },
+      { "name": "hud-scanlines", "value": "repeating-linear-gradient(to bottom, rgb(42 157 255 / .035) 0 1px, transparent 1px 3px)", "purpose": "Faint holographic scanlines across HUD panels." }
+    ],
+    "motion": [
+      { "name": "ease-emerge", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Exponential ease-out for every transition and entrance." },
+      { "name": "emerge", "value": "opacity 0 to 1, filter blur(8px) to blur(0), translateY 12px to 0; 0.7s; stagger 0.07s", "purpose": "Records and section titles entering view (Motion inView), in reading order." },
+      { "name": "core-follow", "value": "tilt eases toward the pointer target by 6% of the gap per frame (x up to 0.9 rad range, y up to 1.4 rad range)", "purpose": "The neural core leans toward the pointer with damped follow." },
+      { "name": "core-spin", "value": "sphere 0.12 rad/s; rings 0.09 to 0.28 rad/s, alternating direction; particle flicker 75% to 100%", "purpose": "The core's own slow life." },
+      { "name": "core-pause", "value": "IntersectionObserver stops the animation frame loop while the core is off-screen", "purpose": "No continuous work the visitor cannot see." },
+      { "name": "wrath", "value": "background-color and border-color to #ff1717 over 0.6s", "purpose": "Primary action hover and focus." },
+      { "name": "state", "value": "0.25s to 0.3s on ease-emerge", "purpose": "Link color, border and veil changes." },
+      { "name": "reading-progress", "value": "scaleX 0 to 1 linked to scroll, linear", "purpose": "2px blue bar at the top of the viewport." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce disables all animation and transition; Motion entrances are skipped; the core draws one still frame", "purpose": "Content is fully visible and still." }
+    ],
+    "breakpoints": [
+      { "name": "single-column", "value": "900px", "purpose": "One-column hero and bodies, core capped at 420px, section links move into the Menu panel, 1400 core particles." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action; blue fill that turns wrath red on hover or focus.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Ver proyectos</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #2a9dff; border: 1px solid #2a9dff; color: #080808; font: 600 16px 'Commissioner', system-ui, sans-serif; text-decoration: none; border-radius: 0; transition: background-color .3s cubic-bezier(.16,1,.3,1), border-color .3s cubic-bezier(.16,1,.3,1); } .ds-btn-primary:hover, .ds-btn-primary:focus-visible { background: #ff1717; border-color: #ff1717; transition-duration: .6s; } .ds-btn-primary:focus-visible { outline: 2px solid #2a9dff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined companion action on a strong blue hairline.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Contacto</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: transparent; border: 1px solid rgb(42 157 255 / .5); color: #ffffff; font: 600 16px 'Commissioner', system-ui, sans-serif; text-decoration: none; border-radius: 0; transition: border-color .3s cubic-bezier(.16,1,.3,1), background-color .3s cubic-bezier(.16,1,.3,1); } .ds-btn:hover { border-color: #2a9dff; background: rgb(42 157 255 / .06); } .ds-btn:focus-visible { outline: 2px solid #2a9dff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky bar: emblem and monogram, soft-ink links, 44x44 mono language switch.",
+      "html": "<header class=\"ds-top\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-mark\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"26\" aria-hidden=\"true\"><path d=\"M12 2 L15 8 L12 10 L9 8 Z M11 10h2v12h-2z\" fill=\"#2a9dff\"/></svg></span><span class=\"ds-br\">&lt;</span>MT<span class=\"ds-br\">/&gt;</span></a><nav class=\"ds-nav\"><a href=\"#\">Sobre mí</a><a href=\"#\">Proyectos</a><a class=\"ds-lang\" href=\"#\">EN</a></nav></header>",
+      "css": ".ds-top { display: flex; align-items: center; justify-content: space-between; padding: 4px 24px; background: rgb(8 8 8 / .9); border-bottom: 1px solid rgb(42 157 255 / .22); } .ds-brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font: 600 18px 'Archivo', sans-serif; font-stretch: 112%; color: #fff; text-decoration: none; } .ds-br { color: #2a9dff; font-weight: 500; } .ds-nav { display: flex; align-items: center; gap: 16px; } .ds-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: rgb(255 255 255 / .72); text-decoration: none; font: 500 16px 'Commissioner', sans-serif; transition: color .25s cubic-bezier(.16,1,.3,1); } .ds-nav a:hover { color: #fff; } .ds-nav a:focus-visible { outline: 2px solid #2a9dff; outline-offset: 3px; } .ds-nav .ds-lang { font: 500 12.5px 'JetBrains Mono', monospace; min-height: 44px; min-width: 44px; justify-content: center; padding: 0 12px; border: 1px solid rgb(42 157 255 / .5); color: #2a9dff; } .ds-nav .ds-lang:hover { border-color: #2a9dff; color: #2a9dff; }"
+    },
+    {
+      "name": "Mobile Menu",
+      "kind": "nav",
+      "refersTo": "menu-toggle",
+      "description": "Native disclosure shown at 900px and below: square toggle that turns blue when open, panel of 44px section links.",
+      "html": "<details class=\"ds-menu\" open><summary>Menú</summary><div class=\"ds-menu-panel\"><a href=\"#\">Sobre mí</a><a href=\"#\">Experiencia</a><a href=\"#\">Proyectos</a><a href=\"#\">Contacto</a></div></details>",
+      "css": ".ds-menu { position: relative; display: inline-block; } .ds-menu summary { list-style: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid rgb(42 157 255 / .5); color: #fff; font: 600 14px 'Commissioner', system-ui, sans-serif; cursor: pointer; } .ds-menu summary::-webkit-details-marker { display: none; } .ds-menu[open] summary { border-color: #2a9dff; color: #2a9dff; } .ds-menu summary:focus-visible { outline: 2px solid #2a9dff; outline-offset: 3px; } .ds-menu-panel { margin-top: 8px; min-width: 220px; display: grid; padding: 8px; background: rgb(8 8 8 / .97); border: 1px solid rgb(42 157 255 / .5); } .ds-menu-panel a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-bottom: 1px solid rgb(42 157 255 / .22); color: rgb(255 255 255 / .72); text-decoration: none; font: 500 16px 'Commissioner', sans-serif; transition: color .25s cubic-bezier(.16,1,.3,1); } .ds-menu-panel a:last-child { border-bottom: 0; } .ds-menu-panel a:hover { color: #fff; } .ds-menu-panel a:focus-visible { outline: 2px solid #2a9dff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Static square tag on a faint blue hairline; soft variant uses the veil.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip\">Node.js</li><li class=\"ds-chip ds-soft\">TDD</li></ul>",
+      "css": ".ds-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { font: 400 14px 'Commissioner', sans-serif; border: 1px solid rgb(42 157 255 / .22); padding: 5px 11px; color: rgb(255 255 255 / .72); } .ds-chip.ds-soft { border-color: transparent; background: rgb(42 157 255 / .06); }"
+    },
+    {
+      "name": "Record",
+      "kind": "card",
+      "refersTo": "record",
+      "description": "Open record on a top hairline instead of a boxed card.",
+      "html": "<div class=\"ds-record\"><h3>Análisis funcional</h3><p>Relevamiento, reglas de negocio y criterios de aceptación.</p></div>",
+      "css": ".ds-record { border-top: 1px solid rgb(42 157 255 / .22); padding: 24px 0 0; color: rgb(255 255 255 / .72); font: 400 15px/1.6 'Commissioner', sans-serif; } .ds-record h3 { margin: 0 0 12px; color: #fff; font: 600 18px/1.25 'Archivo', sans-serif; font-stretch: 112%; } .ds-record p { margin: 0; max-width: 62ch; }"
+    },
+    {
+      "name": "HUD Panel",
+      "kind": "card",
+      "refersTo": "hud-record",
+      "description": "Holographic frame for evidence: blue corner brackets outside the edge, faint scanlines, a hairline border and a top wash (experience record).",
+      "html": "<article class=\"ds-hud\"><h3>Analista funcional</h3><p class=\"ds-hud-period\">Feb 2025 – Actualidad</p><p>Relevamiento, reglas de negocio y criterios de aceptación.</p></article>",
+      "css": ".ds-hud { position: relative; margin: 8px; padding: 28px clamp(18px, 3vw, 32px); border: 1px solid rgb(42 157 255 / .22); background: linear-gradient(180deg, rgb(42 157 255 / .05), transparent 60%); color: rgb(255 255 255 / .72); font: 400 16px/1.6 'Commissioner', sans-serif; } .ds-hud::before { content: ''; position: absolute; inset: -6px; pointer-events: none; z-index: 1; background: linear-gradient(#2a9dff, #2a9dff) top left / 16px 1px no-repeat, linear-gradient(#2a9dff, #2a9dff) top left / 1px 16px no-repeat, linear-gradient(#2a9dff, #2a9dff) top right / 16px 1px no-repeat, linear-gradient(#2a9dff, #2a9dff) top right / 1px 16px no-repeat, linear-gradient(#2a9dff, #2a9dff) bottom left / 16px 1px no-repeat, linear-gradient(#2a9dff, #2a9dff) bottom left / 1px 16px no-repeat, linear-gradient(#2a9dff, #2a9dff) bottom right / 16px 1px no-repeat, linear-gradient(#2a9dff, #2a9dff) bottom right / 1px 16px no-repeat; } .ds-hud::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgb(42 157 255 / .035) 0 1px, transparent 1px 3px); } .ds-hud h3 { margin: 0 0 6px; color: #fff; font: 600 clamp(20px, 2.2vw, 26px)/1.2 'Archivo', sans-serif; font-stretch: 112%; } .ds-hud-period { margin: 0 0 16px; font: 500 13px 'JetBrains Mono', monospace; color: #2a9dff; } .ds-hud p:last-child { margin: 0; max-width: 62ch; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Mono status stamp; blue when finished or in use.",
+      "html": "<span class=\"ds-badge ds-done\">En uso</span> <span class=\"ds-badge ds-proto\">Prototipo</span>",
+      "css": ".ds-badge { font: 500 12px 'JetBrains Mono', monospace; padding: 5px 10px; border: 1px solid rgb(42 157 255 / .22); color: rgb(255 255 255 / .72); white-space: nowrap; } .ds-badge.ds-done { color: #2a9dff; border-color: rgb(42 157 255 / .5); } .ds-badge.ds-proto { color: #fff; border-color: rgb(255 255 255 / .3); }"
+    },
+    {
+      "name": "Live Period",
+      "kind": "custom",
+      "refersTo": "live-dot",
+      "description": "Current job period with the wrath-red live dot.",
+      "html": "<p class=\"ds-period\"><span class=\"ds-live\" aria-hidden=\"true\"></span>Feb 2025 – Actualidad</p>",
+      "css": ".ds-period { font: 500 13px 'JetBrains Mono', monospace; color: #2a9dff; margin: 0; display: inline-flex; align-items: center; gap: 8px; } .ds-live { width: 8px; height: 8px; border-radius: 50%; background: #ff1717; }"
+    },
+    {
+      "name": "HADES Neural Core",
+      "kind": "custom",
+      "refersTo": "core",
+      "description": "Signature hero object. Shown here as its no-JS CSS stand-in (ringed circle with a white-to-blue heart over the platform glow); live, a canvas particle sphere tilts toward the pointer and spins.",
+      "html": "<div class=\"ds-core\" role=\"img\" aria-label=\"Núcleo neuronal de HADES\"><div class=\"ds-core-fallback\"><i></i><i></i><i></i></div></div>",
+      "css": ".ds-core { position: relative; aspect-ratio: 1; width: 100%; max-width: 320px; margin: 0 auto; isolation: isolate; cursor: crosshair; } .ds-core::after { content: ''; position: absolute; z-index: -1; left: 10%; right: 10%; bottom: 2%; height: 16%; border-radius: 50%; pointer-events: none; background: radial-gradient(50% 50% at 50% 50%, rgb(42 157 255 / .28), transparent 70%); } .ds-core-fallback { position: absolute; inset: 14%; border-radius: 50%; border: 1px solid rgb(42 157 255 / .5); background: radial-gradient(circle, rgb(255 255 255 / .9) 0 2%, rgb(42 157 255 / .35) 3%, rgb(42 157 255 / .06) 40%, transparent 62%); } .ds-core-fallback i { position: absolute; inset: -6%; border: 1px dashed rgb(42 157 255 / .5); border-radius: 50%; } .ds-core-fallback i:nth-child(1) { transform: rotateX(72deg); } .ds-core-fallback i:nth-child(2) { transform: rotate(60deg) rotateX(70deg); inset: -12%; } .ds-core-fallback i:nth-child(3) { transform: rotate(-55deg) rotateX(74deg); inset: -18%; border-style: solid; border-color: rgb(42 157 255 / .22); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Record Hall",
+    "overview": "The portfolio is Hades' hall of records: nothing that enters is lost, and everything is kept in the dark and lit by one cold blue flame. The ground is obsidian, the ink is white, and the only light in the room is HADES blue. It glows low behind the hero, rises from the platform under the neural core, and runs along the hairlines that mark each record. Depth comes from light falling off into darkness, never from raised surfaces.\n\nThe system is professional and modern, built for scanning. A wide, tight display face carries names and section heads. A plain humanist sans carries the reading. A monospace appears only where the content is data: dates, statuses, levels, step numbers, the language code. Most content sits in open records separated by blue hairlines and generous air. The pieces that hold evidence (the experience record and the project screenshots) are framed as holographic HUD panels: blue corner brackets and faint scanlines, like the panels of HADES itself. Red is rare on purpose. It marks what is live (the current job) and Hades' wrath when the cursor rests on the primary action.\n\nThe one living object is the HADES neural core in the hero: a particle sphere with a network, a white centre and orbital rings, drawn on a canvas, tilting toward the pointer and turning slowly. Everything else moves by emergence: things arrive out of fog into focus (opacity with an 8px blur resolving to sharp, a short rise, an exponential ease-out) and never bounce. Everything works without JavaScript and stands still under reduced motion. The previous warm \"Ares\" theme (bronze, crimson, Cinzel) is retired. Only the Ares hoplite survives, as a single-ink blue silhouette emblem.",
+    "keyCharacteristics": [
+      "Four colors only (obsidian, white, HADES blue, wrath red); every other tone is one of them at an alpha.",
+      "One light source: blue glows, low and far, never a second hue.",
+      "Hairline records instead of cards; square corners on every piece of UI.",
+      "Holographic HUD frames (corner brackets and scanlines) for evidence: the experience record and project screenshots.",
+      "One living object, the HADES neural core; emergence from blur for everything else; reduced motion fully respected."
+    ],
+    "rules": [
+      { "name": "The One Light Rule", "body": "Blue is the only light source. Glows and washes are gradients of HADES blue fading to transparent, from the 3.5% scanlines to the 28% platform under the core; a darker or lighter tone is always one of the four colors at an alpha, never a new hue.", "section": "colors" },
+      { "name": "The Live Red Rule", "body": "Red marks only what is live (the current job) and the primary action's hover. It is never decorative, never a heading, never a second accent.", "section": "colors" },
+      { "name": "The Data-Only Mono Rule", "body": "JetBrains Mono appears only on data: dates, statuses, levels, counters, the language code, and the `// ` section marker. Never on heading text, labels, captions or prose.", "section": "typography" },
+      { "name": "The Wide Display Rule", "body": "Every Archivo heading is set at width 112%, weight 500 or 600. No other display face; no uppercase tracking for labels.", "section": "typography" },
+      { "name": "The No-Shadow Rule", "body": "No box-shadow anywhere. If something needs to stand out, give it light (a blue glow or a stronger hairline), never lift.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do derive every tone from the four colors at an alpha (white 72%/56% for ink, blue 22%/50%/6% for rules and veils).",
+      "Do separate content with 1px blue hairlines and air; let records stand open on the obsidian ground.",
+      "Do frame evidence (the experience record, project screenshots) as a HUD panel: 16px blue corner brackets and 3.5% scanlines, never a fill.",
+      "Do set every display heading in Archivo at width 112%, weight 500 or 600.",
+      "Do keep JetBrains Mono for data: dates, statuses, levels, counters, the language code, the `// ` marker.",
+      "Do bring content in by emergence: opacity 0 to 1, blur 8px to 0, a 12px rise, 0.7s on cubic-bezier(.16, 1, .3, 1), staggered 0.07s in reading order. Under reduced motion, nothing moves.",
+      "Do pause continuous motion off-screen and give it a still frame under reduced motion and a CSS stand-in without JS, as the core does.",
+      "Do keep every touch target at 44px or taller and the 2px blue focus ring visible."
+    ],
+    "donts": [
+      "Don't introduce a new hue, a gradient between hues, or a warm tone; the bronze-and-crimson Ares theme is retired.",
+      "Don't use red for anything but the live state and the primary action's hover.",
+      "Don't box content in filled, rounded or shadowed cards; the HUD panel is a lit frame, not a filled card.",
+      "Don't add box-shadows or rounded corners to UI; round forms belong only to the live dot and the core's geometry.",
+      "Don't use mono for heading text, labels or captions, or a second display face.",
+      "Don't add uppercase tracked kickers above headings; section titles stand alone on their hairline, opened only by the inline `// `."
+    ]
+  }
+}

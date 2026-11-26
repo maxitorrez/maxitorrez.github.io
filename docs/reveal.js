@@ -1,16 +1,19 @@
-// Aparición al hacer scroll y barra de progreso de lectura, con Motion (vendor/motion.js).
+// Aparición desde la oscuridad y barra de progreso, con Motion (vendor/motion.js); cierre del menú de celular.
 // Mejora progresiva: sin JS, sin Motion o con "reducir movimiento", todo se ve igual y sin animación.
 (() => {
+  // El menú de celular se cierra al elegir una sección.
+  document.querySelectorAll('.menu-panel a').forEach((a) => a.addEventListener('click', () => a.closest('details').removeAttribute('open')));
+
   const M = window.Motion;
   if (!M || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const { animate, inView, scroll, stagger } = M;
 
   document.documentElement.classList.add('js-reveal');
 
-  // Los elementos que entran juntos en pantalla aparecen escalonados, en orden de lectura.
+  // Lo que entra junto en pantalla emerge escalonado, en orden de lectura: de la niebla a la nitidez.
   let batch = [];
   const flush = () => {
-    animate(batch, { opacity: [0, 1], y: [16, 0] }, { duration: 0.45, ease: 'easeOut', delay: stagger(0.07) });
+    animate(batch, { opacity: [0, 1], filter: ['blur(8px)', 'blur(0px)'], y: [12, 0] }, { duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: stagger(0.07) });
     batch = [];
   };
   inView('.card, .section-title', (el) => {

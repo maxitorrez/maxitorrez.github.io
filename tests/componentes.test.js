@@ -105,8 +105,14 @@ test('PF-19 educationItem muestra la nota cuando existe y la omite si no', () =>
 test('PF-18 projectCard muestra la captura con alt del idioma, ancho y alto', () => {
   const p = { ...proyecto, screenshot: { src: 'assets/capturas/p.jpg', width: 1280, height: 800, alt: { es: 'Pantalla de P', en: 'P screen' } } };
   const out = projectCard(p, 'en');
-  assert.match(out, /<figure class="project-shot"><img src="assets\/capturas\/p\.jpg" alt="P screen" width="1280" height="800" loading="lazy" decoding="async"><\/figure>/);
+  assert.match(out, /<figure class="project-shot hud"><img src="assets\/capturas\/p\.jpg" alt="P screen" width="1280" height="800" loading="lazy" decoding="async"><\/figure>/);
   assert.doesNotMatch(projectCard(proyecto, 'es'), /project-shot/);
+});
+
+test('PF-27 una captura con datos de demostración lo dice a la vista (figcaption bilingüe)', () => {
+  const p = { ...proyecto, screenshot: { src: 'x.jpg', width: 1, height: 1, alt: { es: 'a', en: 'a' }, caption: { es: 'Datos de demostración', en: 'Demo data' } } };
+  assert.match(projectCard(p, 'en'), /<figcaption>Demo data<\/figcaption><\/figure>/);
+  assert.match(projectCard(p, 'es'), /<figcaption>Datos de demostración<\/figcaption>/);
 });
 
 test('PF-18b projectCard rechaza una captura sin texto alternativo', () => {

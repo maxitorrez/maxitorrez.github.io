@@ -1,0 +1,102 @@
+{
+  "title": "Elija el estilo visual del portfolio",
+  "question": "El sorteo asignó el manual de identidad. Puede quedarse con él, tomar otra opción o pedir otra tanda.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Manual de identidad",
+      "kicker": "EL SORTEO",
+      "lineage": "Manuales de identidad corporativa de estilo suizo (años 60 y 70)",
+      "thesis": "Usted presentado como un programa de identidad: grilla estricta, secciones numeradas y un azul cobalto que ocupa regiones enteras.",
+      "palette": ["#ffffff", "#111111", "#1d3fbb"],
+      "materials": ["grilla de 12 columnas", "filetes negros de 2 px", "campos de color plenos", "pictogramas geométricos"],
+      "viewport": "A la izquierda, su nombre en una grotesca grande y la frase de posicionamiento. A la derecha, un campo cobalto con la captura del proyecto elegido y el índice P-01 a P-06. Abajo, una franja de datos: Movistar SA, UP 8,52, proyectos y contacto.",
+      "risk": "Si la grilla se afloja, queda como una plantilla corporativa sin alma.",
+      "raised": [
+        { "from": "challenger-breton", "raise": "Cada proyecto es una lámina numerada (P-01…) con un filete fino que delimita cada campo, como en un manual de normas." },
+        { "from": "challenger-posada", "raise": "Densidad sin miedo: los campos de cada proyecto se componen en dos columnas apretadas, no en tarjetas sueltas." },
+        { "from": "challenger-pickling", "raise": "Cada lámina lleva una banda de datos (estado, año, stack), como la ficha técnica de una pieza." },
+        { "from": "challenger-gravity", "raise": "El color codifica y nunca decora: el cobalto marca solo el trabajo propio; lo laboral queda en negro." },
+        { "from": "challenger-riso", "raise": "Compromiso total de tinta: dos colores en todo el sitio, sin grises ni degradados decorativos." },
+        { "from": "challenger-detector", "raise": "Un proyecto a la vez: al elegir uno en el índice, ocupa el campo cobalto y el resto se atenúa." }
+      ],
+      "html": ".impeccable/decision/sketch-assigned.html"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Diagrama de procesos",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Diagramas BPMN con carriles, el idioma del analista funcional",
+      "thesis": "El sitio como un mapa de procesos: tres carriles (Negocio, Análisis, Producto) y cada proyecto como su flujo.",
+      "palette": ["#f2f4f3", "#1c2321", "#0f7b5f"],
+      "materials": ["carriles con borde", "tareas redondeadas", "compuertas en rombo", "flechas de flujo"],
+      "viewport": "Su nombre arriba; debajo, tres carriles que recorren de izquierda a derecha su trabajo en Movistar, su método de análisis y sus productos, con el proyecto destacado en verde.",
+      "risk": "Es la opción más previsible para un analista y en el celular los carriles se vuelven largos de recorrer.",
+      "html": ".impeccable/decision/sketch-pick.html"
+    },
+    {
+      "id": "challenger-riso", "kind": "challenger", "catalogId": "risograph-web-system", "verdict": "declined",
+      "label": "Risografía", "lineage": "Impresión risográfica de dos tintas",
+      "thesis": "Tintas fluorescentes desalineadas sobre papel.",
+      "palette": ["#f6efe3", "#ff48b0", "#0078bf"], "materials": ["grano", "tintas superpuestas"],
+      "viewport": "Secciones en capas de tinta.", "risk": "Lee como portfolio de diseñador gráfico, no de analista.",
+      "case": "Pierde en identificación del público y en claridad.", "kept": "Compromiso total de dos tintas."
+    },
+    {
+      "id": "challenger-detector", "kind": "challenger", "catalogId": "scientific-notation-particle-detector-event-display", "verdict": "declined",
+      "label": "Detector de partículas", "lineage": "Visualización de colisiones",
+      "thesis": "Cada proyecto como una colisión en anillos.",
+      "palette": ["#07090c", "#e8d43a", "#2bb5d8"], "materials": ["anillos", "trazas"],
+      "viewport": "Un evento central con trazas hacia los proyectos.", "risk": "Oscuro con neón: el aspecto más repetido de la categoría.",
+      "case": "Pierde en ambos ejes: espectacular pero oscuro para reclutadores.", "kept": "Un elemento a la vez, el resto atenuado."
+    },
+    {
+      "id": "challenger-breton", "kind": "challenger", "catalogId": "design-canon-breton-ornament-program", "verdict": "declined",
+      "label": "Programa de ornamentos", "lineage": "Libros de láminas de un movimiento regional",
+      "thesis": "Láminas numeradas de piezas repetibles.",
+      "palette": ["#5f6366", "#e7dfcf", "#a3362a"], "materials": ["láminas", "filetes"],
+      "viewport": "Un catálogo de piezas.", "risk": "Ornamental, ajeno al mundo IT.",
+      "case": "Pierde en ambos ejes.", "kept": "Láminas numeradas con filete fino."
+    },
+    {
+      "id": "challenger-posada", "kind": "challenger", "catalogId": "posters-covers-sleeves-posada-calavera-broadside", "verdict": "declined",
+      "label": "Hoja volante grabada", "lineage": "Hojas populares grabadas",
+      "thesis": "Grabado arriba, texto apretado en dos columnas.",
+      "palette": ["#e9e4d8", "#141414", "#d23a2a"], "materials": ["grabado", "papel prensa"],
+      "viewport": "Una hoja continua.", "risk": "Tono satírico, fuera de registro profesional.",
+      "case": "Pierde en ambos ejes.", "kept": "Densidad de dos columnas."
+    },
+    {
+      "id": "challenger-pickling", "kind": "challenger", "catalogId": "food-fermentation-culinary-theater-pickling-brine-calendar", "verdict": "declined",
+      "label": "Calendario de conservas", "lineage": "Frascos de fermentación",
+      "thesis": "Frascos con etiquetas fechadas.",
+      "palette": ["#eef2ec", "#e9735f", "#8a2340"], "materials": ["vidrio", "etiquetas kraft"],
+      "viewport": "Un estante de frascos.", "risk": "No tiene relación con su perfil.",
+      "case": "Pierde en ambos ejes.", "kept": "Banda de datos por pieza."
+    },
+    {
+      "id": "challenger-gravity", "kind": "challenger", "catalogId": "dream-surreal-impossible-worlds-gravity-rain-garden", "verdict": "declined",
+      "label": "Jardín de lluvia", "lineage": "Mundos surrealistas",
+      "thesis": "Gotas que caen según el color de la nube.",
+      "palette": ["#56635c", "#3c6fd8", "#d2463a"], "materials": ["simulación", "campos de fuerza"],
+      "viewport": "Un jardín interactivo.", "risk": "Juego visual que tapa el contenido.",
+      "case": "Pierde en ambos ejes.", "kept": "El color codifica con una leyenda fija."
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code" },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "El estándar de la categoría",
+    "thesis": "El portfolio de desarrollador que todos esperan, bien hecho.",
+    "palette": ["#0d1117", "#e6edf3", "#2f81f7"],
+    "materials": ["fondo oscuro", "tarjetas de proyecto", "botón azul"],
+    "viewport": "Título centrado con botón «Ver proyectos» y una fila de tarjetas debajo.",
+    "risk": "Se confunde con miles de portfolios iguales.",
+    "html": ".impeccable/decision/sketch-canon.html"
+  },
+  "steer": true
+}

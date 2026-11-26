@@ -48,29 +48,8 @@ export const proyectos = [
   },
 ];
 
+// Orden: lo más reciente primero (HADES encabeza el registro del inicio).
 export const personales = [
-  {
-    id: 'ares', name: 'Ares', status: 'en-uso', image: 'assets/ares.svg',
-    category: { es: 'Asistente inteligente de escritorio', en: 'Intelligent desktop assistant' },
-    problem: { es: 'Quería un asistente siempre a mano que trabaje sobre mis proyectos sin abrir una terminal y sin gastar el plan de IA en charla trivial.', en: 'I wanted an always-at-hand assistant that works on my projects without opening a terminal and without spending the AI plan on small talk.' },
-    goal: { es: 'Una mascota de escritorio conectada a Claude Code, con voz, acciones seguras y control del consumo.', en: 'A desktop pet connected to Claude Code, with voice, safe actions and usage control.' },
-    solution: { es: 'App Electron con voz local (activación, transcripción y habla), enrutador que manda la charla corta a un modelo local (Ollama) y el trabajo a Claude, política de permisos y panel de consumo.', en: 'Electron app with local voice (wake word, transcription and speech), a router that sends small talk to a local model (Ollama) and work to Claude, a permission policy and a usage panel.' },
-    role: { es: 'Definición del producto, requerimientos y criterios de aceptación, diseño funcional y validación. Desarrollo asistido por IA (Claude Code) con TDD.', en: 'Product definition, requirements and acceptance criteria, functional design and validation. AI-assisted development (Claude Code) with TDD.' },
-    tech: ['Electron', 'Node.js', 'Claude Agent SDK', 'Ollama', 'Whisper', 'Piper', 'Vitest'],
-    flow: { es: ['Voz o texto', 'Enrutador local / Claude', 'Aprobación si modifica algo', 'Acción', 'Respuesta hablada'], en: ['Voice or text', 'Local / Claude router', 'Approval if it changes something', 'Action', 'Spoken reply'] },
-    result: { es: 'En uso diario. 341 pruebas automatizadas en verde y pruebas de humo contra los servicios reales.', en: 'In daily use. 341 automated tests passing plus smoke tests against the real services.' },
-  },
-  {
-    id: 'storscrap', name: 'StorScrap', status: 'prototipo', image: 'assets/storscrap.svg',
-    category: { es: 'Producto digital · Extracción de datos de e-commerce', en: 'Digital product · E-commerce data extraction' },
-    problem: { es: 'Conocer el catálogo y los precios de una tienda online exige revisar cientos de páginas a mano.', en: 'Knowing an online store’s catalog and prices means reviewing hundreds of pages by hand.' },
-    goal: { es: 'Extraer el catálogo completo de una tienda a una base de datos, con historial de precios, como servicio comercializable.', en: 'Extract a store’s full catalog into a database, with price history, as a sellable service.' },
-    solution: { es: 'Adaptadores para Shopify, VTEX, WooCommerce y la API oficial de Mercado Libre; si no hay API, datos estructurados o un navegador real. Respeta robots.txt. Interfaz web con vista previa y planes.', en: 'Adapters for Shopify, VTEX, WooCommerce and the official Mercado Libre API; otherwise structured data or a real browser. Honors robots.txt. Web interface with preview and plans.' },
-    role: { es: 'Idea y modelo de negocio, requerimientos, criterios de aceptación, medición de cobertura y validación. Desarrollo asistido por IA con TDD.', en: 'Idea and business model, requirements, acceptance criteria, coverage measurement and validation. AI-assisted development with TDD.' },
-    tech: ['Node.js', 'SQLite', 'Playwright', 'APIs REST', 'JSON'],
-    flow: { es: ['URL de la tienda', 'robots.txt', '¿Plataforma con API?', 'Extracción', 'SQLite + historial', 'Exportación CSV/JSON'], en: ['Store URL', 'robots.txt', 'Platform with API?', 'Extraction', 'SQLite + history', 'CSV/JSON export'] },
-    result: { es: 'Prototipo funcional probado contra tiendas reales; cobro de membresías pendiente.', en: 'Working prototype tested against real stores; membership billing pending.' },
-  },
   {
     id: 'hades', name: 'HADES', status: 'en-desarrollo',
     screenshot: { src: 'assets/capturas/hades.jpg', width: 1280, height: 720, alt: { es: 'Interfaz holográfica de HADES: núcleo neuronal azul rodeado por el grafo del conocimiento, consola de estado y barra de comandos', en: 'HADES holographic interface: blue neural core surrounded by the knowledge graph, status console and command bar' } },
@@ -85,7 +64,7 @@ export const personales = [
   },
   {
     id: 'margen360', name: 'Margen360', status: 'en-desarrollo',
-    screenshot: { src: 'assets/capturas/margen360.jpg', width: 1280, height: 800, alt: { es: 'Listado de productos de Margen360 con buscador y estado de rentabilidad de cada producto (datos de demostración)', en: 'Margen360 product list with search and the profitability status of each product (demo data)' } },
+    screenshot: { src: 'assets/capturas/margen360.jpg', width: 1280, height: 800, alt: { es: 'Listado de productos de Margen360 con buscador y estado de rentabilidad de cada producto (datos de demostración)', en: 'Margen360 product list with search and the profitability status of each product (demo data)' }, caption: { es: 'Datos de demostración', en: 'Demo data' } },
     category: { es: 'Producto SaaS · Costos y precios para comercios', en: 'SaaS product · Costs and pricing for retailers' },
     problem: { es: 'Los pequeños comercios fijan precios a ojo: no suman impuestos, comisiones de cobro ni gastos fijos, y venden productos a pérdida sin saberlo.', en: 'Small retailers set prices by eye: they leave out taxes, payment fees and fixed costs, and sell products at a loss without knowing it.' },
     goal: { es: 'Calcular el costo real, recomendar el precio de venta según el margen deseado y avisar qué productos dan pérdida.', en: 'Calculate the real cost, recommend the selling price for the desired margin and flag products that lose money.' },
@@ -106,6 +85,29 @@ export const personales = [
     tech: ['HTML', 'CSS', 'Sass', 'Bootstrap', 'Git'],
     flow: { es: ['Contenido de la escuela', 'Maquetación', 'Estilos con Sass', 'Responsive', 'Entrega'], en: ['School content', 'Layout', 'Sass styling', 'Responsive', 'Delivery'] },
     result: { es: 'Proyecto final del curso de Desarrollo Web de Coderhouse (2022), terminado y entregado.', en: 'Final project of the Coderhouse Web Development course (2022), completed and delivered.' },
+  },
+  {
+    id: 'ares', name: 'Ares', status: 'en-uso', image: 'assets/ares.svg',
+    category: { es: 'Asistente inteligente de escritorio', en: 'Intelligent desktop assistant' },
+    problem: { es: 'Quería un asistente siempre a mano que trabaje sobre mis proyectos sin abrir una terminal y sin gastar el plan de IA en charla trivial.', en: 'I wanted an always-at-hand assistant that works on my projects without opening a terminal and without spending the AI plan on small talk.' },
+    goal: { es: 'Una mascota de escritorio conectada a Claude Code, con voz, acciones seguras y control del consumo.', en: 'A desktop pet connected to Claude Code, with voice, safe actions and usage control.' },
+    solution: { es: 'App Electron con voz local (activación, transcripción y habla), enrutador que manda la charla corta a un modelo local (Ollama) y el trabajo a Claude, política de permisos y panel de consumo.', en: 'Electron app with local voice (wake word, transcription and speech), a router that sends small talk to a local model (Ollama) and work to Claude, a permission policy and a usage panel.' },
+    role: { es: 'Definición del producto, requerimientos y criterios de aceptación, diseño funcional y validación. Desarrollo asistido por IA (Claude Code) con TDD.', en: 'Product definition, requirements and acceptance criteria, functional design and validation. AI-assisted development (Claude Code) with TDD.' },
+    tech: ['Electron', 'Node.js', 'Claude Agent SDK', 'Ollama', 'Whisper', 'Piper', 'Vitest'],
+    flow: { es: ['Voz o texto', 'Enrutador local / Claude', 'Aprobación si modifica algo', 'Acción', 'Respuesta hablada'], en: ['Voice or text', 'Local / Claude router', 'Approval if it changes something', 'Action', 'Spoken reply'] },
+    result: { es: 'En uso diario. 341 pruebas automatizadas en verde y pruebas de humo contra los servicios reales.', en: 'In daily use. 341 automated tests passing plus smoke tests against the real services.' },
+  },
+  {
+    id: 'storscrap', name: 'StorScrap', status: 'prototipo', image: 'assets/storscrap.svg',
+    screenshot: { src: 'assets/capturas/storscrap.jpg', width: 1280, height: 800, alt: { es: 'Portada de StorScrap: el lema «Convertí el catálogo de cualquier tienda online en una base de datos» y el formulario para pegar la URL de la tienda y extraer el catálogo', en: 'StorScrap home page: the tagline “Turn any online store’s catalog into a database” and the form to paste the store URL and extract the catalog' } },
+    category: { es: 'Producto digital · Extracción de datos de e-commerce', en: 'Digital product · E-commerce data extraction' },
+    problem: { es: 'Conocer el catálogo y los precios de una tienda online exige revisar cientos de páginas a mano.', en: 'Knowing an online store’s catalog and prices means reviewing hundreds of pages by hand.' },
+    goal: { es: 'Extraer el catálogo completo de una tienda a una base de datos, con historial de precios, como servicio comercializable.', en: 'Extract a store’s full catalog into a database, with price history, as a sellable service.' },
+    solution: { es: 'Adaptadores para Shopify, VTEX, WooCommerce y la API oficial de Mercado Libre; si no hay API, datos estructurados o un navegador real. Respeta robots.txt. Interfaz web con vista previa y planes.', en: 'Adapters for Shopify, VTEX, WooCommerce and the official Mercado Libre API; otherwise structured data or a real browser. Honors robots.txt. Web interface with preview and plans.' },
+    role: { es: 'Idea y modelo de negocio, requerimientos, criterios de aceptación, medición de cobertura y validación. Desarrollo asistido por IA con TDD.', en: 'Idea and business model, requirements, acceptance criteria, coverage measurement and validation. AI-assisted development with TDD.' },
+    tech: ['Node.js', 'SQLite', 'Playwright', 'APIs REST', 'JSON'],
+    flow: { es: ['URL de la tienda', 'robots.txt', '¿Plataforma con API?', 'Extracción', 'SQLite + historial', 'Exportación CSV/JSON'], en: ['Store URL', 'robots.txt', 'Platform with API?', 'Extraction', 'SQLite + history', 'CSV/JSON export'] },
+    result: { es: 'Prototipo funcional probado contra tiendas reales; cobro de membresías pendiente.', en: 'Working prototype tested against real stores; membership billing pending.' },
   },
   {
     id: 'portfolio', name: 'Este portfolio', status: 'en-desarrollo',

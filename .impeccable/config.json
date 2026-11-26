@@ -20,6 +20,33 @@
         ],
         "createdAt": "2026-11-25T23:42:42.687Z",
         "reason": "Ares: .card tiene padding clamp(18px, 2.6vw, 28px) en public/styles.css:100; capturas de Chromium (1280 y 390 px) muestran el texto con margen interno, el detector no lo ve"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "docs/index.html"
+        ],
+        "createdAt": "2026-11-26T03:53:59.144Z",
+        "reason": "Ares: el Señor pidió llevar más el estilo holográfico de HADES (2026-11-25); las líneas de barrido son el mismo recurso de ProyectoHades src/styles/hades.css:47 (alfa .035)"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "docs/en/index.html"
+        ],
+        "createdAt": "2026-11-26T03:53:59.245Z",
+        "reason": "Ares: el Señor pidió llevar más el estilo holográfico de HADES (2026-11-25); las líneas de barrido son el mismo recurso de ProyectoHades src/styles/hades.css:47 (alfa .035)"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "public/styles.css"
+        ],
+        "createdAt": "2026-11-26T03:53:59.354Z",
+        "reason": "Ares: el Señor pidió llevar más el estilo holográfico de HADES (2026-11-25); las líneas de barrido son el mismo recurso de ProyectoHades src/styles/hades.css:47 (alfa .035)"
       }
     ]
   }

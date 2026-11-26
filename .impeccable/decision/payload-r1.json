@@ -1,0 +1,84 @@
+{
+  "title": "Elija el estilo visual del portfolio (tanda audaz)",
+  "question": "Usted pidió una tanda más audaz. El sorteo puso primero la ciudad dormida; dos de las otras la superan.",
+  "options": [
+    {
+      "id": "lead-city", "kind": "assigned", "catalogId": "dream-surreal-impossible-worlds-sleeping-city-fold",
+      "label": "Ciudad dormida", "kicker": "EL SORTEO",
+      "lineage": "Mapa nocturno que se pliega como una manta",
+      "thesis": "Buenos Aires de noche como una colcha: cada barrio es un proyecto que sueña su propio clima.",
+      "palette": ["#0f1a3a", "#f2c14e", "#e9e3cf", "#3a2a66"],
+      "materials": ["costuras de hilo", "luces bordadas", "pliegues de mapa"],
+      "viewport": "Su nombre arriba y un mapa de barrios cosidos (HADES, Margen360, Movistar, Afinados); al tocar uno, se despliega su proyecto.",
+      "risk": "Poética pero ambigua: un reclutador puede no entender rápido qué hace usted.",
+      "raised": [
+        { "from": "challenger-papercut", "raise": "Profundidad solo por capas superpuestas, nunca por sombras." },
+        { "from": "challenger-neon", "raise": "Un solo acento rojo marca lo que está activo." }
+      ],
+      "html": ".impeccable/decision/r1-city.html"
+    },
+    {
+      "id": "challenger-bass", "kind": "challenger", "catalogId": "posters-covers-sleeves-saul-bass-title", "verdict": "wins",
+      "label": "Secuencia de títulos", "lineage": "Títulos de cine de papel recortado (años 50 y 60)",
+      "thesis": "Su recorrido contado como los créditos de una película: un acto por pantalla, del problema al producto.",
+      "palette": ["#e2581f", "#111111", "#f2ead8"],
+      "materials": ["papel recortado", "campos de color plenos", "una línea temblorosa"],
+      "viewport": "Campo naranja a pantalla completa: su nombre en mayúsculas finas, un brazo recortado que alcanza la captura de HADES y los actos abajo: Problema, Análisis, Producto, Contacto.",
+      "case": "Gana en los dos ejes: cuenta su método como una historia clara y es imposible de confundir con otro portfolio.",
+      "risk": "Exige animación muy cuidada; mal ejecutada parece un afiche.",
+      "html": ".impeccable/decision/r1-bass.html"
+    },
+    {
+      "id": "challenger-onebit", "kind": "challenger", "catalogId": "medium-native-one-bit-desktop", "verdict": "wins",
+      "label": "Escritorio de un bit", "lineage": "Primeros escritorios en blanco y negro (1984)",
+      "thesis": "El portfolio como un escritorio: cada proyecto es una carpeta que se abre en su ventana.",
+      "palette": ["#ffffff", "#000000"],
+      "materials": ["tramas de puntos", "ventanas con barra de título", "íconos de 32 px"],
+      "viewport": "Barra de menú arriba, una ventana «HADES» con su captura, otra «Léame» con su presentación, e íconos de carpeta para los demás proyectos.",
+      "case": "Gana en los dos ejes: el público técnico lo reconoce al instante y la navegación por carpetas es obvia.",
+      "risk": "Puede leerse como nostalgia o broma si no se cuida el contenido profesional.",
+      "html": ".impeccable/decision/r1-onebit.html"
+    },
+    {
+      "id": "challenger-sixpack", "kind": "challenger", "catalogId": "signals-instruments-night-flight-six-pack", "verdict": "competitive",
+      "label": "Tablero de vuelo nocturno", "lineage": "Los seis instrumentos de una avioneta",
+      "thesis": "Seis instrumentos que se leen de un vistazo: proyectos, experiencia y formación.",
+      "palette": ["#141414", "#6fe08a", "#f2f2f2", "#e8a33a"],
+      "materials": ["diales", "agujas amortiguadas", "placas de leyenda"],
+      "viewport": "Dos filas de tres diales; cada uno abre su proyecto o credencial.",
+      "case": "Compite: transmite precisión, pero forzar proyectos en diales resta claridad.",
+      "risk": "Oscuro y técnico; los diales no dicen por sí solos qué hizo usted.",
+      "html": ".impeccable/decision/r1-sixpack.html"
+    },
+    {
+      "id": "challenger-papercut", "kind": "challenger", "catalogId": "craft-making-lowicz-layered-papercut", "verdict": "declined",
+      "label": "Papel calado en capas", "lineage": "Recortes populares de Łowicz",
+      "thesis": "Figuras simétricas hechas de capas de papel.",
+      "palette": ["#e23b2e", "#1f8a4c", "#f5c518", "#1b1b1b"], "materials": ["papel brillante", "capas"],
+      "viewport": "Un rosetón central.", "risk": "Folclórico, ajeno al mundo IT.",
+      "case": "Pierde en ambos ejes.", "kept": "Profundidad solo por capas."
+    },
+    {
+      "id": "challenger-neon", "kind": "challenger", "catalogId": "pop-culture-shelf-neo-tokyo-neon-night", "verdict": "declined",
+      "label": "Noche de neón", "lineage": "Ciudad de neón bajo la lluvia",
+      "thesis": "Carteles de neón apilados en torres.",
+      "palette": ["#07070b", "#ff2fa0", "#2fe5ff", "#ff2a2a"], "materials": ["neón", "reflejos mojados"],
+      "viewport": "Una torre de carteles.", "risk": "Oscuro con neón: el aspecto más repetido de la categoría.",
+      "case": "Pierde en ambos ejes.", "kept": "Un único acento rojo para lo activo."
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code" },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "El estándar de la categoría",
+    "thesis": "El portfolio de desarrollador que todos esperan, bien hecho.",
+    "palette": ["#0d1117", "#e6edf3", "#2f81f7"],
+    "materials": ["fondo oscuro", "tarjetas de proyecto", "botón azul"],
+    "viewport": "Título centrado con botón «Ver proyectos» y una fila de tarjetas debajo.",
+    "risk": "Se confunde con miles de portfolios iguales.",
+    "html": ".impeccable/decision/sketch-canon.html"
+  },
+  "steer": true
+}

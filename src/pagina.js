@@ -25,24 +25,28 @@ export function renderPage(c, lang) {
     knowsAbout: c.skills.flatMap((s) => s.items[lang]),
   };
 
+  // El núcleo de HADES (pedido del Señor, 2026-11-25): esfera de partículas que sigue al ratón (nucleo.js).
+  // Sin JS queda el respaldo: anillos y núcleo dibujados con CSS.
+  const coreArt = `<div class="core" role="img" aria-label="${lang === 'es' ? 'Núcleo neuronal de HADES: esfera holográfica de partículas que sigue el movimiento del ratón' : 'HADES neural core: a holographic particle sphere that follows the mouse'}">
+    <div class="core-fallback" aria-hidden="true"><i></i><i></i><i></i></div>
+    <canvas class="core-canvas" aria-hidden="true"></canvas>
+  </div>`;
+
   const hero = `<section id="inicio" class="hero" aria-labelledby="hero-t">
   <div class="hero-text">
-    <p class="eyebrow">${esc(p.role[lang])}</p>
     <h1 id="hero-t">${esc(p.name)}</h1>
+    <p class="role">${esc(p.role[lang])}</p>
     <p class="concept">${esc(p.concept[lang])}</p>
-    <ul class="positioning">${p.positioning[lang].map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <div class="cta"><a class="btn primary" href="#proyectos">${esc(t('cta.projects', lang))}</a><a class="btn" href="#contacto">${esc(t('cta.contact', lang))}</a></div>
+    <ul class="positioning">${p.positioning[lang].filter((x) => !p.role[lang].includes(x)).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
   </div>
-  <div class="hero-art"><img class="mascot" src="${base}assets/ares.svg" alt="${lang === 'es' ? 'Ares, mascota y emblema del portfolio' : 'Ares, mascot and emblem of this portfolio'}" width="220" height="262"></div>
-  <ol class="hero-flow" aria-label="${lang === 'es' ? 'Cómo trabajo' : 'How I work'}">
-    ${(lang === 'es' ? ['Necesidad', 'Análisis', 'Diseño', 'Validación', 'Producto'] : ['Need', 'Analysis', 'Design', 'Validation', 'Product']).map((s, i) => `<li style="--i:${i}"><span class="n">${['I', 'II', 'III', 'IV', 'V'][i]}</span>${esc(s)}</li>`).join('')}
-  </ol>
+  ${coreArt}
 </section>`;
 
   const about = section('sobre-mi', t('s.about', lang), `<div class="about">${p.about[lang].map((x) => `<p>${esc(x)}</p>`).join('')}</div>`);
 
-  const experience = section('experiencia', t('s.experience', lang), c.experiencia.map((e) => `<article class="card job">
-  <header class="job-head"><h3>${esc(e.role[lang])}</h3><p class="period">${esc(e.period[lang])}</p>${e.company ? `<p class="inst">${esc(e.company)}</p>` : ''}</header>
+  const experience = section('experiencia', t('s.experience', lang), c.experiencia.map((e) => `<article class="card job hud">
+  <header class="job-head"><h3>${esc(e.role[lang])}</h3><p class="period">${/Actualidad/.test(e.period.es) ? '<span class="live" aria-hidden="true"></span>' : ''}${esc(e.period[lang])}</p>${e.company ? `<p class="inst">${esc(e.company)}</p>` : ''}</header>
   <div class="job-body">
     <div><h4>${esc(t('exp.responsibilities', lang))}</h4><ul class="checks">${e.responsibilities[lang].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
     <div><h4>${esc(t('exp.areas', lang))}</h4>${chips(e.areas[lang])}</div>
@@ -81,11 +85,11 @@ export function renderPage(c, lang) {
 <meta property="og:description" content="${esc(p.seoDescription[lang])}">
 <meta property="og:url" content="${url(lang)}">
 <meta property="og:locale" content="${lang === 'es' ? 'es_AR' : 'en_US'}">
-<meta name="theme-color" content="#0f0c0a">
-<link rel="icon" href="${base}assets/ares.svg" type="image/svg+xml">
+<meta name="theme-color" content="#080808">
+<link rel="icon" href="${base}assets/emblema.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500;112,600&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${base}styles.css">
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 </head>
@@ -93,8 +97,8 @@ export function renderPage(c, lang) {
 <a class="skip" href="#contenido">${esc(t('skip', lang))}</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="top">
-  <a class="brand" href="#inicio" aria-label="${esc(p.name)}"><span class="br">&lt;</span>MT<span class="br">/&gt;</span></a>
-  <nav aria-label="${lang === 'es' ? 'Principal' : 'Main'}">${nav}<a class="lang" href="${base}${PATHS[other]}" hreflang="${other}" lang="${other}" aria-label="${esc(t('lang.switchLabel', lang))}">${other.toUpperCase()}</a></nav>
+  <a class="brand" href="#inicio" aria-label="${esc(p.name)}"><span class="mark" role="img" aria-label="${lang === 'es' ? 'Emblema: el hoplita de Ares' : 'Emblem: the Ares hoplite'}"></span><span class="br">&lt;</span>MT<span class="br">/&gt;</span></a>
+  <nav aria-label="${lang === 'es' ? 'Principal' : 'Main'}">${nav}<details class="menu"><summary aria-label="${lang === 'es' ? 'Abrir el menú' : 'Open the menu'}">${lang === 'es' ? 'Menú' : 'Menu'}</summary><div class="menu-panel">${nav}</div></details><a class="lang" href="${base}${PATHS[other]}" hreflang="${other}" lang="${other}" aria-label="${esc(t('lang.switchLabel', lang))}">${other.toUpperCase()}</a></nav>
 </header>
 <main id="contenido">
 ${hero}
@@ -110,6 +114,7 @@ ${contact}
 <footer><p>© ${new Date().getFullYear()} ${esc(p.name)}</p></footer>
 <script src="${base}vendor/motion.js" defer></script>
 <script src="${base}reveal.js" defer></script>
+<script type="module" src="${base}nucleo.js"></script>
 </body>
 </html>
 `;

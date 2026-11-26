@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { renderPage } from '../src/pagina.js';
 import { contenido } from '../src/contenido/index.js';
 
@@ -36,10 +37,30 @@ for (const lang of ['es', 'en']) {
     assert.match(html, /<main id="contenido"/);
   });
 
-  test(`PF-11 [${lang}] temática Ares: la mascota encabeza el inicio y se usa Cinzel`, () => {
+  test(`PF-11 [${lang}] temática Hades: Archivo para títulos, el hoplita como marca y sin Cinzel`, () => {
+    assert.match(html, /family=Archivo:wdth,wght@/);
+    assert.doesNotMatch(html, /Cinzel/);
+    assert.match(html, /<span class="mark" role="img" aria-label="[^"]+"><\/span>/);
+    assert.match(html, /<meta name="theme-color" content="#080808">/);
+  });
+
+  // PF-25 (2026-11-25, pedido del Señor): el inicio muestra solo el núcleo 3D de HADES, sin la lista de proyectos.
+  test(`PF-25 [${lang}] el inicio muestra el núcleo de HADES (lienzo + respaldo sin JS) y no la lista de proyectos`, () => {
     const hero = html.slice(html.indexOf('id="inicio"'), html.indexOf('id="sobre-mi"'));
-    assert.match(hero, /<img[^>]*class="mascot"[^>]*src="(\.\.\/)?assets\/ares\.svg"[^>]*alt="[^"]+"/);
-    assert.match(html, /family=Cinzel/);
+    assert.match(hero, /<div class="core" role="img" aria-label="[^"]+">/);
+    assert.match(hero, /<canvas class="core-canvas" aria-hidden="true"><\/canvas>/);
+    assert.match(hero, /class="core-fallback"/);
+    assert.doesNotMatch(hero, /register|href="#p-/);
+    const base = lang === 'es' ? '' : '\\.\\./';
+    assert.match(html, new RegExp(`<script type="module" src="${base}nucleo\\.js"></script>`));
+  });
+
+  test(`PF-32 [${lang}] menú para celular: un <details> con los enlaces de las secciones, sin depender de JS`, () => {
+    const top = html.slice(html.indexOf('<header class="top">'), html.indexOf('</header>'));
+    const menu = top.match(/<details class="menu">([\s\S]*?)<\/details>/);
+    assert.ok(menu, 'falta el menú');
+    assert.match(menu[1], /<summary[^>]*>[^<]+<\/summary>/);
+    for (const id of ['sobre-mi', 'experiencia', 'skills', 'proyectos', 'contacto']) assert.match(menu[1], new RegExp(`href="#${id}"`), id);
   });
 
   test(`PF-13 [${lang}] carga motion antes que reveal.js, ambos diferidos y con la ruta del idioma`, () => {
@@ -97,6 +118,20 @@ test('PF-21 proyectos nuevos con captura; la página en inglés la resuelve desd
     assert.ok(contenido.personales.find((p) => p.id === id).screenshot, `${id} sin captura`);
   }
   assert.match(renderPage(contenido, 'en'), /<img src="\.\.\/assets\/capturas\/hades\.jpg"/);
+});
+
+test('PF-28 Margen360 rotula sus datos de demostración y Ares usa su mascota con sus colores', () => {
+  const m = contenido.personales.find((p) => p.id === 'margen360');
+  assert.equal(m.screenshot.caption.es, 'Datos de demostración');
+  // Pedido del Señor (2026-11-26): la mascota de Ares lleva sus colores propios (bronce, oro y carmesí), no el azul de HADES.
+  assert.equal(contenido.personales.find((p) => p.id === 'ares').image, 'assets/ares.svg');
+});
+
+test('PF-29 StorScrap muestra una captura como los demás proyectos propios', () => {
+  const s = contenido.personales.find((p) => p.id === 'storscrap');
+  assert.equal(s.screenshot.src, 'assets/capturas/storscrap.jpg');
+  assert.ok(s.screenshot.alt.es && s.screenshot.alt.en);
+  assert.ok(existsSync(new URL('../public/assets/capturas/storscrap.jpg', import.meta.url)));
 });
 
 test('PF-08 confidencialidad: el contenido no contiene URLs internas ni credenciales', () => {
